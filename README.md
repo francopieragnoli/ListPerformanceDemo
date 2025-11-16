@@ -1,4 +1,75 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# List Performance Demo
+
+A modern, production-ready React Native application that compares the performance of three list rendering approaches: **FlashList**, **RecyclerListView**, and **FlatList** (React Native's native implementation).
+
+## Overview
+
+This app simulates a WhatsApp-like chat interface with 500+ messages to demonstrate the performance characteristics of different list implementations. Each tab uses a different list library, allowing you to compare their performance side-by-side.
+
+## Features
+
+- **TypeScript** for type safety
+- **Atomic Design** component architecture (atoms, molecules, organisms)
+- **React Navigation** with bottom tabs
+- **Real-time Performance Monitoring** showing FPS and frame count
+- **WhatsApp-style UI** with message bubbles, avatars, timestamps, and status icons
+- **Mixed Content** including text messages, images, and varying message lengths
+
+## Technology Stack
+
+- **React Native 0.82.1**
+- **TypeScript**
+- **React Navigation** (Bottom Tabs)
+- **@shopify/flash-list** - High-performance list component
+- **recyclerlistview** - Recycling-based list view
+- **FlatList** - React Native's built-in list component
+- **react-native-safe-area-context** - Safe area handling
+- **react-native-gesture-handler** - Gesture support
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── atoms/           # Basic UI elements
+│   │   ├── Avatar.tsx
+│   │   ├── MessageBubble.tsx
+│   │   ├── StatusIcon.tsx
+│   │   └── Timestamp.tsx
+│   ├── molecules/       # Composite components
+│   │   └── MessageItem.tsx
+│   └── organisms/       # Complex components
+│       └── PerformanceMonitor.tsx
+├── data/
+│   └── mockMessages.ts  # Mock chat data
+├── navigation/
+│   ├── AppNavigator.tsx
+│   └── types.ts
+├── screens/
+│   ├── FlashListScreen.tsx
+│   ├── RecyclerListViewScreen.tsx
+│   └── LegendListScreen.tsx
+└── types/
+    └── message.types.ts
+```
+
+## Performance Comparison
+
+Each screen includes a real-time performance monitor showing:
+- **FPS (Frames Per Second)**: Green (55+), Orange (40-54), Red (<40)
+- **Frame Count**: Total frames rendered
+
+### List Libraries Comparison
+
+| Library | Pros | Cons |
+|---------|------|------|
+| **FlashList** | Excellent performance, easy API, automatic blanking prevention | Additional dependency |
+| **RecyclerListView** | Very efficient recycling, granular control | More complex setup, requires layout provider |
+| **FlatList (Native)** | Built-in, no extra dependencies, familiar API | Lower performance with large lists |
+
+---
+
+This is a [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
 
